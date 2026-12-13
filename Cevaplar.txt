@@ -1,0 +1,32 @@
+GÖREV 5
+
+3) Ortak bilgiler (ad ve maas) sadece Calisan sınıfında tanımlı. Resepsiyonist sınıfında sadece
+vardiya, TemizlikGorevlisi sınıfında sadece bolge var. Alt sınıflar extends Calisan dediği için
+ad ve maas onlara üst sınıftan geliyor.
+
+4) super(ad, maas) üst sınıfın yani Calisan'ın constructor'ını çağırır. Alt sınıftan bir nesne
+oluşturulurken ad ve maaş bilgisi yukarı gönderilir, orada atanır. Sonra alt sınıfın constructor'ı
+kaldığı yerden devam edip kendi değişkenini (vardiya veya bolge) atar. super(...) constructor'ın
+ilk satırında yazılır.
+
+
+TARTIŞMA SORULARI
+
+1) ad ve maas neden alt sınıflarda tekrar tanımlanmamalı?
+Kalıtım sayesinde alt sınıflar bu değişkenlere zaten sahip. Tekrar yazarsak aynı kodu boşuna
+tekrarlamış oluruz. Ayrıca alt sınıfta aynı isimle ikinci bir değişken oluşur, üst sınıftakini
+gizler ve karışıklık olur. Örneğin Calisan'ın constructor'ı kendi ad değişkenini doldurur ama alt
+sınıftaki ad boş (null) kalır.
+
+2) super(ad, maas) kaldırılırsa ne olur?
+Program derlenmez (derleme hatası verir). Biz super yazmazsak Java kendisi parametresiz super()
+çağırmaya çalışır. Ama Calisan sınıfında parametresiz constructor yok, sadece
+Calisan(String ad, double maas) var. O yüzden hata çıkar.
+
+3) Override edilen metotta super.bilgileriYazdir() çağrılmazsa ne değişir?
+Hata vermez ama ad ve maaş ekrana yazılmaz. Sadece görev ve vardiya (veya bölge) yazılır.
+
+4) Calisan c = new Resepsiyonist("Ayşe Demir", 32000, "Gündüz"); c.bilgileriYazdir();
+Resepsiyonist sınıfındaki bilgileriYazdir() çalışır. Değişkenin tipi Calisan olsa da gerçek nesne
+Resepsiyonist. Hangi metodun çalışacağına program çalışırken nesnenin gerçek türüne göre karar
+verilir. O metodun içinde super.bilgileriYazdir() olduğu için ad ve maaş da yazılır.
